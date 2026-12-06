@@ -2,13 +2,14 @@
 
 Free, simple Windows scripts that help you get more performance out of your PC, fix common problems and keep it clean. Each tool is a single file you double-click. No installation needed.
 
-> **Note:** The text shown inside most tools is in **Norwegian** (PC-PERFORMANCE is in English). The menus are numbered, so they are easy to use even if you don't read Norwegian. Each tool's README explains every option in English.
+> **Note:** The text shown inside most tools is in **Norwegian** (PC-PERFORMANCE, BSOD-Fix and DRIVER-UPDATE are in English). The menus are numbered, so they are easy to use even if you don't read Norwegian. Each tool's README explains every option in English.
 
 ## The tools
 
 | Tool | What it does | Needs admin? |
 |---|---|---|
 | [PC-PERFORMANCE](PC-PERFORMANCE/README.md) | Closes background apps and gives the game you are playing high CPU priority. Works with any game or program. | No |
+| [DRIVER-UPDATE](DRIVER-UPDATE/README.md) | Checks your PC and installs the newest drivers and Windows updates automatically. For a new PC, a fresh Windows, or after changing a part. | Asks by itself |
 | [BSOD-Fix](BSOD-Fix/README.md) | Finds out what caused your Blue Screen (stop code explained in plain English) and helps fix it. | Asks by itself |
 | [FPS-Boost](FPS-Boost/README.md) | Windows tweaks for gaming (Game Mode, no Game DVR, GPU scheduling, fewer animations), with backup and undo. | Yes |
 | [Max-Power](Max-Power/README.md) | Switches Windows to its highest-performance power settings while plugged in, with a one-click way back to normal. | Yes |
