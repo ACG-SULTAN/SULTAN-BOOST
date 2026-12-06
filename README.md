@@ -31,7 +31,11 @@ Free, simple Windows scripts that help you get more performance out of your PC, 
 - No tool deletes your personal files. Only temporary files are cleaned. Note that PC-Opprydding also empties the Recycle Bin.
 - FPS-Boost makes a System Restore point and a registry backup first, and has an undo option.
 - Max-Power and WiFi-Boost each have an option to set things back to normal.
-- Use at your own risk. The tools only use standard Windows commands, but every PC is different.
+- The tools only use standard Windows commands, but every PC is different.
+
+## Disclaimer
+
+**Use at your own risk.** These tools are provided "as is", without any warranty. The author is **not responsible** for any damage, data loss or problems with your PC. By running a tool, you accept full responsibility yourself. See the [LICENSE](LICENSE).
 
 ## Requirements
 
@@ -40,6 +44,6 @@ Free, simple Windows scripts that help you get more performance out of your PC, 
 
 ## License
 
-MIT License: free to use, share and change. If you improve something, a pull request is welcome!
+[MIT License](LICENSE): free to use, share and change. If you improve something, a pull request is welcome!
 
 Made by **Ahmad Sultan**.
