@@ -19,8 +19,17 @@ Great for:
 | 5) Find new hardware | Makes Windows look for parts you just installed, then shows the device list. |
 | 6) Graphics card page | Finds out if you have NVIDIA, AMD or Intel graphics and opens that company's official driver page. |
 | 7) Save report | Saves the PC info as a text file on your Desktop. Useful if you ask someone for help. |
+| 8) Repair Windows Update | Use this if updates keep failing. Resets Windows Update's download cache and repairs Windows system files (DISM). Your files and programs are not touched. |
 
 If an update needs a restart, the tool asks you first. Nothing restarts without your OK.
+
+## If an update fails
+
+The tool shows the error code and what it means. Big monthly Windows updates (for example *"2026-11 Security Update"*) are sometimes installed best by Windows itself, so the tool then starts Windows' own update and opens the Windows Update page for you:
+
+1. Click **Check for updates** or **Retry** on that page.
+2. Restart the PC when it asks.
+3. Still failing? Restart, run **option 8**, restart again, then run option 1.
 
 ## How to use
 

@@ -102,6 +102,11 @@ function Invoke-HardwareScan {
 function Install-FromWindowsUpdate {
     param([bool]$DriversOnly)
 
+    if (Test-PendingReboot) {
+        Write-Host ""
+        Write-Host "Windows is waiting for a restart from an earlier update." -ForegroundColor Yellow
+        Write-Host "Some updates may fail until you restart. Restart first if anything fails." -ForegroundColor DarkYellow
+    }
     $what = if ($DriversOnly) { "driver updates" } else { "Windows updates and drivers" }
     Write-Host ""
     Write-Host "Searching Windows Update for $what ..." -ForegroundColor Yellow
@@ -145,12 +150,76 @@ function Install-FromWindowsUpdate {
     $inst.Updates = $list
     $res = $inst.Install()
 
+    $failed = 0
     for ($i = 0; $i -lt $list.Count; $i++) {
-        $code = $res.GetUpdateResult($i).ResultCode
-        if ($code -eq 2) { Write-Host "  [OK]     $($list.Item($i).Title)" -ForegroundColor Green }
-        else             { Write-Host "  [Failed] $($list.Item($i).Title)" -ForegroundColor Red }
+        $r = $res.GetUpdateResult($i)
+        if ($r.ResultCode -eq 2 -or $r.ResultCode -eq 3) {
+            Write-Host "  [OK]     $($list.Item($i).Title)" -ForegroundColor Green
+        } else {
+            $failed++
+            $hex = '0x{0:X8}' -f ($r.HResult -band 0xFFFFFFFF)
+            Write-Host "  [Failed] $($list.Item($i).Title)" -ForegroundColor Red
+            Write-Host "           Error $hex : $(Get-ErrorHint $hex)" -ForegroundColor DarkYellow
+        }
     }
+    if ($failed -gt 0) { Start-WindowsOwnUpdate }
     return [bool]$res.RebootRequired
+}
+
+# Plain-English hints for common Windows Update error codes
+function Get-ErrorHint([string]$hex) {
+    switch ($hex) {
+        '0x80070070' { 'Not enough free disk space. Free up space and try again.' }
+        '0x80070005' { 'Access denied. Run the tool as administrator.' }
+        '0x80073712' { 'Damaged Windows files. Run option 8 (repair), then try again.' }
+        '0x800F081F' { 'Damaged Windows files. Run option 8 (repair), then try again.' }
+        '0x800F0922' { 'Could not finish installing. Restart the PC and try again.' }
+        '0x8024200D' { 'The download was not complete. Try again.' }
+        '0x80240022' { 'All updates failed. Run option 8 (repair), then try again.' }
+        '0x80242016' { 'A restart is waiting. Restart the PC and try again.' }
+        '0x80070BC2' { 'A restart is waiting. Restart the PC and try again.' }
+        default      { 'Big Windows updates are often installed by Windows itself. See below.' }
+    }
+}
+
+# Hand the failed update over to Windows' own updater (works best for big monthly updates)
+function Start-WindowsOwnUpdate {
+    Write-Host ""
+    Write-Host "Some updates could not be installed from here." -ForegroundColor Yellow
+    Write-Host "Big monthly Windows updates are often installed best by Windows itself." -ForegroundColor Yellow
+    Write-Host "Starting Windows' own update and opening the Windows Update page ..." -ForegroundColor Yellow
+    Start-Process "$env:SystemRoot\System32\UsoClient.exe" -ArgumentList "StartInteractiveScan" -WindowStyle Hidden -ErrorAction SilentlyContinue
+    Start-Process "ms-settings:windowsupdate"
+    Write-Host "  On that page, click 'Check for updates' or 'Retry', then restart when it asks." -ForegroundColor Cyan
+    Write-Host "  If it keeps failing, restart the PC, run option 8 (repair), and try again." -ForegroundColor DarkGray
+}
+
+# Is Windows already waiting for a restart?
+function Test-PendingReboot {
+    return (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired') -or
+           (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending')
+}
+
+# ---------- 8) Repair Windows Update ----------
+function Repair-WindowsUpdate {
+    Write-Host ""
+    Write-Host "Repairing Windows Update. This resets its download cache." -ForegroundColor Yellow
+    Write-Host "Your files and installed programs are NOT touched." -ForegroundColor DarkGray
+    $svcs = 'wuauserv','bits','cryptsvc','msiserver'
+    foreach ($s in $svcs) { Stop-Service -Name $s -Force -ErrorAction SilentlyContinue }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    foreach ($d in "$env:SystemRoot\SoftwareDistribution", "$env:SystemRoot\System32\catroot2") {
+        if (Test-Path $d) {
+            try { Rename-Item -Path $d -NewName ((Split-Path $d -Leaf) + ".old-$stamp") -ErrorAction Stop
+                  Write-Host "  [OK] Reset $(Split-Path $d -Leaf)" -ForegroundColor Green }
+            catch { Write-Host "  [Info] Could not reset $(Split-Path $d -Leaf) (in use). Restart and try again." -ForegroundColor DarkYellow }
+        }
+    }
+    foreach ($s in $svcs) { Start-Service -Name $s -ErrorAction SilentlyContinue }
+    Write-Host "  Checking Windows system files (DISM). This can take 10-20 minutes ..." -ForegroundColor Yellow
+    DISM /Online /Cleanup-Image /RestoreHealth
+    Write-Host ""
+    Write-Host "Done. Restart the PC, then run option 1 again." -ForegroundColor Green
 }
 
 # ---------- 4) Graphics card driver page ----------
@@ -217,6 +286,7 @@ while ($true) {
     Write-Host "  5) Find new hardware (after changing a part)"
     Write-Host "  6) Open the official graphics card driver page"
     Write-Host "  7) Save a PC report to the Desktop"
+    Write-Host "  8) Repair Windows Update (if updates keep failing)"
     Write-Host "  0) Exit"
     Write-Host ""
     $c = Read-Host "Choose a number and press Enter"
@@ -243,6 +313,7 @@ while ($true) {
         '5' { Show-Banner; Invoke-HardwareScan; Show-PcInfo; Pause-Here }
         '6' { Show-Banner; Open-GpuDriverPage; Pause-Here }
         '7' { Save-Report; Pause-Here }
+        '8' { Show-Banner; Repair-WindowsUpdate; Ask-Restart $true; Pause-Here }
         '0' { return }
         default { }
     }
