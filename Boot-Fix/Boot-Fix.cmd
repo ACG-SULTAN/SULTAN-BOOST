@@ -1,4 +1,17 @@
 @echo off
+REM ============================================================
+REM  Made by: Ahmad Sultan  (GitHub: ACG-SULTAN)
+REM  Original source / Hentet fra:
+REM  https://github.com/ACG-SULTAN/SULTAN-BOOST
+REM  If you share this file, please keep this text and link.
+REM ============================================================
+REM  DISCLAIMER: Use at your own risk. This tool is provided "AS IS",
+REM  without any warranty. The author (Ahmad Sultan) is NOT
+REM  responsible for any damage, data loss or problems with your PC.
+REM  By running this file, you accept full responsibility yourself.
+REM  ANSVARSFRASKRIVELSE: Bruk paa eget ansvar. Forfatteren er IKKE
+REM  ansvarlig for skade, tap av data eller feil paa PC-en din.
+REM ============================================================
 chcp 65001 >nul 2>&1
 title AHMAD SULTAN - BOOT FIX
 setlocal EnableDelayedExpansion
@@ -86,7 +99,7 @@ echo  Ferdig. Feilmeldinger om "allerede installert" er helt normale.
 pause
 goto meny
 
-:: ========================================================
+:: =========================================================
 :bcdbackup
 set "BCDMAPPE=%USERPROFILE%\Documents\Ahmad-Boot-Backup"
 if not exist "%BCDMAPPE%" mkdir "%BCDMAPPE%"
@@ -96,7 +109,7 @@ echo  Backup lagret i: %BCDMAPPE%
 pause
 goto meny
 
-:: ========================================================
+:: =========================================================
 :tilwinre
 echo.
 echo  PC-en starter nå på nytt i reparasjonsmodus.
@@ -145,7 +158,7 @@ echo  Ferdig! Lukk vinduet og velg "Fortsett" for å starte Windows.
 pause
 exit /b 0
 
-:: ========================================================
+:: =========================================================
 :banner
 echo.
 echo   ==============================================================
