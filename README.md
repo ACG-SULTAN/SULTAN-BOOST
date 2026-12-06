@@ -9,6 +9,7 @@ Free, simple Windows scripts that help you get more performance out of your PC, 
 | Tool | What it does | Needs admin? |
 |---|---|---|
 | [GAME-BOOST](GAME-BOOST/README.md) | Closes background apps and gives the game you are playing high CPU priority. Works with any game or program. | No |
+| [BSOD-Fix](BSOD-Fix/README.md) | Finds out what caused your Blue Screen (stop code explained in plain English) and helps fix it. | Asks by itself |
 | [FPS-Boost](FPS-Boost/README.md) | Windows tweaks for gaming (Game Mode, no Game DVR, GPU scheduling, fewer animations), with backup and undo. | Yes |
 | [Max-Power](Max-Power/README.md) | Switches Windows to its highest-performance power settings while plugged in, with a one-click way back to normal. | Yes |
 | [PC-Opprydding](PC-Opprydding/README.md) | PC cleanup and repair: virus scan, Windows repair (DISM + SFC), temp file cleanup. | Yes |
