@@ -2,13 +2,13 @@
 
 Free, simple Windows scripts that help you get more performance out of your PC, fix common problems and keep it clean. Each tool is a single file you double-click. No installation needed.
 
-> **Note:** The text shown inside most tools is in **Norwegian** (GAME-BOOST is in English). The menus are numbered, so they are easy to use even if you don't read Norwegian. Each tool's README explains every option in English.
+> **Note:** The text shown inside most tools is in **Norwegian** (PC-PERFORMANCE is in English). The menus are numbered, so they are easy to use even if you don't read Norwegian. Each tool's README explains every option in English.
 
 ## The tools
 
 | Tool | What it does | Needs admin? |
 |---|---|---|
-| [GAME-BOOST](GAME-BOOST/README.md) | Closes background apps and gives the game you are playing high CPU priority. Works with any game or program. | No |
+| [PC-PERFORMANCE](PC-PERFORMANCE/README.md) | Closes background apps and gives the game you are playing high CPU priority. Works with any game or program. | No |
 | [BSOD-Fix](BSOD-Fix/README.md) | Finds out what caused your Blue Screen (stop code explained in plain English) and helps fix it. | Asks by itself |
 | [FPS-Boost](FPS-Boost/README.md) | Windows tweaks for gaming (Game Mode, no Game DVR, GPU scheduling, fewer animations), with backup and undo. | Yes |
 | [Max-Power](Max-Power/README.md) | Switches Windows to its highest-performance power settings while plugged in, with a one-click way back to normal. | Yes |
@@ -21,7 +21,7 @@ Free, simple Windows scripts that help you get more performance out of your PC, 
 
 1. Download the file (or the whole repository as ZIP: green **Code** button → **Download ZIP**).
 2. **Tools that need admin:** right-click the file → **Run as administrator**.
-   **GAME-BOOST:** just double-click it.
+   **PC-PERFORMANCE:** just double-click it.
 3. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. This happens with any script downloaded from the internet.
 4. Pick an option by typing its number and pressing **Enter**.
 
